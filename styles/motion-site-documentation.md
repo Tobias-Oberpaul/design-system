@@ -1,4 +1,4 @@
 # motion-site
-Owns common MDK and Performance shell and reader layout rules extracted from their existing styles.
+Define shared shell and reader layouts independently of consuming applications.
 
-- `motion-site.css` — Owns common MDK and Performance shell and reader layout rules extracted from their existing styles.
+- `motion-site.css` — Defines reusable shell and reader layout rules. Product-specific demos and motion behavior remain in the consuming application.

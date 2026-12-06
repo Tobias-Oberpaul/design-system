@@ -22,8 +22,8 @@ Version 0.2 removes the `/tailwind-preset` export and the `tailwind-merge` helpe
 
 ## Ownership
 
-This package owns semantic palettes, responsive spacing, shared primitives, product header markup and reader navigation. AIC keeps its device preview, MDK keeps its motion engine and provider demonstrations, and Product Assistant keeps documentation and performance behavior. Motion adapters around shadcn dialogs remain in MDK examples.
+This package owns semantic palettes, responsive spacing, shared primitives, product header markup and reader navigation. Product-specific content, previews, data access, business logic and specialized motion adapters belong in the consuming application.
 
 ## Development and releases
 
-Run `npm ci`, `npm test`, `npm run build` and `npm run --silent docs:finish`. Publish with `npm publish --access public` after validation. Consumers update their pinned dependency and lockfile, then rebuild and check their surfaces. No runtime CDN or implicit latest version changes a deployed site. The initial implementation extracts existing AIP primitives and AIC/MDK foundations; see SHADCN-LICENSE for attribution.
+Run `npm ci`, `npm test`, `npm run build` and `npm run --silent docs:finish`. Publish with `npm publish --access public` after validation. Consumers update their pinned dependency and lockfile, then rebuild and check their surfaces. No runtime CDN or implicit latest version changes a deployed site. See SHADCN-LICENSE for attribution of the adapted primitives.
