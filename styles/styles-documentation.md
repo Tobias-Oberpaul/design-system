@@ -5,6 +5,7 @@ Shared semantic themes and responsive layout rules for React and static consumer
 ## Navigation
 
 - Parent directory [design-system/](../design-system-documentation.md)
+- Group [components](components-documentation.md) — Style shared primitives with semantic classes and ordinary CSS, independent of a utility build.
 - Group [documentation-toc](documentation-toc-documentation.md) — Styles the shared reader rail, section markers and responsive navigation.
 - Group [motion-site](motion-site-documentation.md) — Owns common MDK and Performance shell and reader layout rules extracted from their existing styles.
 - Group [page-spacing](page-spacing-documentation.md) — Defines responsive page spacing, workspace bounds and the shared page-heading recipe.

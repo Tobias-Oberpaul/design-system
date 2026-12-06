@@ -11,7 +11,7 @@ const TooltipContent = React.forwardRef<
 >(({className, container, sideOffset = 6, ...props}, ref) => (
   <TooltipPrimitive.Portal container={container}>
     <TooltipPrimitive.Content ref={ref} sideOffset={sideOffset}
-      className={cn('z-50 max-w-xs rounded-md border bg-popover px-3 py-1.5 text-xs text-popover-foreground shadow-md', className)} {...props}/>
+      className={cn('ds-tooltip', className)} {...props}/>
   </TooltipPrimitive.Portal>
 ))
 TooltipContent.displayName = 'TooltipContent'

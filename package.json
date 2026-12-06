@@ -1,7 +1,7 @@
 {
   "name": "@tobiasoberpaul/design-system",
-  "version": "0.1.0",
-  "description": "Shared shadcn/ui primitives, semantic tokens and website foundations for Tobias Oberpaul products.",
+  "version": "0.2.0",
+  "description": "Framework-neutral CSS foundations and accessible React primitives, adapted from shadcn/ui without Tailwind.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -12,7 +12,6 @@
     "dist",
     "src",
     "styles",
-    "tailwind-preset.cjs",
     "bin",
     "README.md",
     "SHADCN-LICENSE"
@@ -22,7 +21,6 @@
     "./product-header": "./dist/product-header.js",
     "./documentation-toc": "./dist/documentation-toc.js",
     "./styles/*": "./styles/*",
-    "./tailwind-preset": "./tailwind-preset.cjs",
     "./package.json": "./package.json"
   },
   "bin": {
@@ -61,12 +59,10 @@
     "@radix-ui/react-tooltip": "1.4.1",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
-    "lucide-react": "1.66.0",
-    "tailwind-merge": "2.6.0"
+    "lucide-react": "1.66.0"
   },
   "devDependencies": {
     "esbuild": "0.21.5",
-    "postcss": "^8.5.6",
     "react": "19.2.0",
     "react-dom": "19.2.0"
   },

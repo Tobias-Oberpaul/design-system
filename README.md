@@ -1,9 +1,24 @@
 # Product Design System
-Shared shadcn/ui components and CSS foundations for AIC, MDK and Product Assistant.
+Shared CSS foundations and accessible React primitives, adapted from shadcn/ui without Tailwind.
 
-Install `@tobiasoberpaul/design-system` as a pinned npm dependency. React consumers import primitives from `@tobiasoberpaul/design-system/ui/button` (and equivalent subpaths), shared headers from `/product-header`, and the MDK-powered reader navigation from `/documentation-toc`. Only the latter needs the optional MDK peer. Import `/styles/tokens.css` and `/styles/page-spacing.css`; the framework-neutral `/styles/website.css` supplies typography, header navigation and buttons for static sites. Explicit `.light`/`.dark` classes or `data-theme` win over the system preference.
+Install `@tobiasoberpaul/design-system` as a pinned npm dependency. React consumers import primitives from `@tobiasoberpaul/design-system/ui/button` (and equivalent subpaths), shared headers from `/product-header`, and the MDK-powered reader navigation from `/documentation-toc`. Only the latter needs the optional MDK peer. Load `/styles/components.css` once for primitive styles and tokens. Add `/styles/page-spacing.css` for shared layouts. Explicit `.light`/`.dark` classes or `data-theme` win over the system preference.
 
-Tailwind 3 consumers extend `/tailwind-preset` and scan this package’s `src/**/*.{jsx,tsx}` for primitive classes. Resolve the package directory through its exported `package.json`; never hard-code a sibling checkout. Static HTML sites run `product-design-assets <output-directory>` during their build and load the resulting `website.css`. This is a generated deployment asset, not a separately edited source.
+No Tailwind installation, utility scanner, preset or CSS generation is required. The package uses semantic `ds-*` component classes and ordinary CSS. Applications may use any styling approach for their own content. Load application overrides after the shared stylesheet; `className` accepts ordinary classes and no longer merges conflicting utility names. Override semantic tokens or write scoped application selectors rather than relying on class-string order.
+
+```jsx
+import '@tobiasoberpaul/design-system/styles/components.css';
+import {Button} from '@tobiasoberpaul/design-system/ui/button';
+
+export function SaveButton() {
+  return <Button variant="outline">Save</Button>;
+}
+```
+
+Static HTML sites run `product-design-assets <output-directory>` during their build and load the resulting `website.css`. It imports tokens and component CSS using relative paths, without React or a bundler. This is a generated deployment asset, not a separately edited source. The registry release is still pending; existing consumers pin a private Git revision until distribution access is resolved.
+
+## Migration from the initial extraction
+
+Version 0.2 removes the `/tailwind-preset` export and the `tailwind-merge` helper dependency. Stop scanning the package's source for classes and load `/styles/components.css` instead. Component props and Radix behavior remain available. Existing applications may retain Tailwind for their own content; that is not a dependency of this design system.
 
 ## Ownership
 

@@ -1,6 +1,8 @@
 # ui
 Adapted shadcn/ui primitives consumed through stable package subpaths.
 
+Load the [shared component CSS](../../../styles/components-documentation.md) once when using these primitives. Their `ds-*` classes are styled directly; consumers do not scan this directory or generate utility CSS. Radix provides interaction behavior, while ordinary application CSS controls any scoped overrides.
+
 <!-- resource-bound:index:start -->
 ## Navigation
 

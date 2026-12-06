@@ -1,2 +1,0 @@
-const colors=['background','foreground','card','card-foreground','popover','popover-foreground','primary','primary-foreground','secondary','secondary-foreground','muted','muted-foreground','accent','accent-foreground','border','input','ring','destructive','destructive-foreground'];
-module.exports={darkMode:['class'],theme:{extend:{colors:Object.fromEntries(colors.map(name=>[name,`hsl(var(--${name}) / <alpha-value>)`])),borderRadius:{lg:'var(--radius)',md:'calc(var(--radius) - 2px)',sm:'calc(var(--radius) - 4px)'}}}};

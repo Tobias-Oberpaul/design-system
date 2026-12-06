@@ -1,4 +1,4 @@
-@import "./tokens.css";
+@import "./components.css";
 @import "./page-spacing.css";
 :root { color-scheme: light dark; --header-height:104px; font:16px/1.65 ui-sans-serif,system-ui,sans-serif; background:hsl(var(--background)); color:hsl(var(--foreground)); }
 *, *::before, *::after { box-sizing: border-box; }
