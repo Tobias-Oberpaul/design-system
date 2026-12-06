@@ -1,0 +1,79 @@
+{
+  "name": "@tobiasoberpaul/design-system",
+  "version": "0.1.0",
+  "description": "Shared shadcn/ui primitives, semantic tokens and website foundations for Tobias Oberpaul products.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tobias-Oberpaul/design-system.git"
+  },
+  "files": [
+    "dist",
+    "src",
+    "styles",
+    "tailwind-preset.cjs",
+    "bin",
+    "README.md",
+    "SHADCN-LICENSE"
+  ],
+  "exports": {
+    "./ui/*": "./dist/components/ui/*.js",
+    "./product-header": "./dist/product-header.js",
+    "./documentation-toc": "./dist/documentation-toc.js",
+    "./styles/*": "./styles/*",
+    "./tailwind-preset": "./tailwind-preset.cjs",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "product-design-assets": "./bin/assets.mjs"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepare": "npm run build",
+    "pretest": "npm run build",
+    "prepack": "npm run build",
+    "docs:index": "node scripts/documentation.mjs index",
+    "docs:check": "node scripts/documentation.mjs check",
+    "docs:finish": "node scripts/finish.mjs",
+    "test": "node --test tests/package.test.mjs"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "@tobiasoberpaul/mdk": ">=0.5.0 <1.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@tobiasoberpaul/mdk": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@radix-ui/react-collapsible": "1.2.1",
+    "@radix-ui/react-label": "2.1.17",
+    "@radix-ui/react-select": "2.4.1",
+    "@radix-ui/react-slider": "1.6.1",
+    "@radix-ui/react-slot": "1.5.0",
+    "@radix-ui/react-switch": "1.4.1",
+    "@radix-ui/react-tooltip": "1.4.1",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "1.66.0",
+    "tailwind-merge": "2.6.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.21.5",
+    "postcss": "^8.5.6",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
