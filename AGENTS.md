@@ -7,4 +7,6 @@ Implement shared primitive styles in ordinary CSS with semantic `ds-*` classes. 
 
 Websites built with this design system use React component trees. Prerendering is supported, with React hydration for interactive pages. Adding React as an unused dependency does not satisfy this contract. CSS remains ordinary CSS; React does not introduce a Tailwind requirement.
 
+Shared header geometry, typography, border widths and colors belong exclusively to ProductHeader and product-header.css. Consumer-specific copies or overrides must not change these measurements. Keep brand, navigation and actions as content slots. Compare actual consumer rendering with test:header after shared-header changes rather than relying only on isolated component screenshots.
+
 Maintain sibling group documentation and directory navigation using the Product Assistant convention. Run `npm run --silent docs:finish` after file changes, and build and test after changing the package. Check consumers affected by shared changes. Preserve shadcn/ui attribution.

@@ -22,6 +22,10 @@ Version 0.2 removes the `/tailwind-preset` export and the `tailwind-merge` helpe
 
 ## Ownership
 
+Shared website headers use `ProductHeader` and its shipped stylesheet. Header height, typography, navigation geometry and line colors are one contract across consumers. Applications supply branding, labels and actions; they do not restyle those shared measurements. The optional `overlay` prop reserves the same geometry for a header above an application-owned scroller.
+
+Compare running websites after header changes with `npm run test:header -- <url> <url>`. The explicit browser check covers light/dark themes, responsive widths and actual border pixels. It is separate from the lightweight documentation finish command.
+
 This package owns semantic palettes, responsive spacing, shared primitives, product header markup and reader navigation. Product-specific content, previews, data access, business logic and specialized motion adapters belong in the consuming application.
 
 ## Development and releases

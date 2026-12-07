@@ -1,6 +1,6 @@
 # product-header
-Styles the shared segmented product navigation and its focus behavior.
+Own exact shared header geometry, navigation typography and border rendering.
 
-- `product-header.css` — Styles the shared segmented product navigation and its focus behavior.
+- `product-header.css` — Defines the single header height, responsive layout, slot geometry, font metrics and border colors used by every consumer. Content slots may differ; consumer styles must not replace these measurements.
 
-The ds-website-header and ds-site-root classes lay out the shared React ProductHeader and prerendered page root responsively. They support branded navigation without a separate handwritten header template.
+The data-ds-header selector identifies the React component. Brand, navigation and action data attributes isolate its styling from application utility classes. Navigation separators are positioned lines rather than extra item borders, so item geometry does not change with position. Overlay mode preserves the same geometry while allowing an application-owned full-height scroller.

@@ -9,7 +9,7 @@ Shared semantic themes and responsive layout rules for React and static consumer
 - Group [documentation-toc](documentation-toc-documentation.md) — Styles the shared reader rail, section markers and responsive navigation.
 - Group [motion-site](motion-site-documentation.md) — Define shared shell and reader layouts independently of consuming applications.
 - Group [page-spacing](page-spacing-documentation.md) — Defines responsive page spacing, workspace bounds and the shared page-heading recipe.
-- Group [product-header](product-header-documentation.md) — Styles the shared segmented product navigation and its focus behavior.
+- Group [product-header](product-header-documentation.md) — Own exact shared header geometry, navigation typography and border rendering.
 - Group [tokens](tokens-documentation.md) — Defines shared light and dark semantic palettes; explicit themes override the system preference.
 - Group [website](website-documentation.md) — Provides framework-neutral typography, navigation, focus states and button styling for static websites.
 <!-- resource-bound:index:end -->

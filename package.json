@@ -34,7 +34,8 @@
     "docs:index": "node scripts/documentation.mjs index",
     "docs:check": "node scripts/documentation.mjs check",
     "docs:finish": "node scripts/finish.mjs",
-    "test": "node --test tests/package.test.mjs"
+    "test": "node --test tests/package.test.mjs",
+    "test:header": "node tests/header-parity.mjs"
   },
   "sideEffects": [
     "**/*.css"
@@ -64,7 +65,8 @@
   "devDependencies": {
     "esbuild": "0.21.5",
     "react": "19.2.0",
-    "react-dom": "19.2.0"
+    "react-dom": "19.2.0",
+    "playwright": "1.48.2"
   },
   "publishConfig": {
     "access": "public"
