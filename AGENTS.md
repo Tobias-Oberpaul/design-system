@@ -9,4 +9,6 @@ Websites built with this design system use React component trees. Prerendering i
 
 Shared header geometry, typography, border widths and colors belong exclusively to ProductHeader and product-header.css. Consumer-specific copies or overrides must not change these measurements. Keep brand, navigation and actions as content slots. Compare actual consumer rendering with test:header after shared-header changes rather than relying only on isolated component screenshots.
 
+Documentation contents navigation uses DocumentationToc and its shared reader stylesheet. Consumers provide section IDs, titles, references and optional navigation callbacks; they must not implement a separate sidebar, marker animation, scroll tracker or mobile rail. Consult the relevant existing component before adding a new common UI implementation.
+
 Maintain sibling group documentation and directory navigation using the Product Assistant convention. Run `npm run --silent docs:finish` after file changes, and build and test after changing the package. Check consumers affected by shared changes. Preserve shadcn/ui attribution.

@@ -39,9 +39,10 @@ function createTocMarker(element){
  };
 }
 
-export function DocumentationToc({sections,linkedNotes=[],root,article,header,container,onNavigate,onOpenNote,onBack,backRef}){
+export function DocumentationToc({sections,linkedNotes=[],root,article,header,container,onNavigate,onOpenNote,onBack,backLink,backLabel='Back',backRef}){
  const nav=useRef(null),[active,setActive]=useState({current:undefined,visible:[]});
- const hasBack=Boolean(onBack);
+ const hasBack=Boolean(onBack||backLink);
+ const BackControl=backLink?'a':'button';
  useEffect(()=>{
    const scroller=root.current;
    if(!sections.length&&!linkedNotes.length&&!hasBack)return;
@@ -103,16 +104,16 @@ export function DocumentationToc({sections,linkedNotes=[],root,article,header,co
    return()=>{cancelAnimationFrame(anchorFrame);scroller.removeEventListener('scroll',schedule);resize.disconnect();cancelAnimationFrame(frame);compact.removeEventListener('change',configureMarkers);markers.forEach(marker=>marker.destroy());};
  },[sections,linkedNotes.length,root,article,header,onNavigate,hasBack,backRef]);
  if(!sections.length&&!linkedNotes.length&&!hasBack)return null;
- return <nav ref={nav} className="docs-toc" aria-label={linkedNotes.length?'Documentation contents':'Documentation sections'}>
+ return <nav ref={nav} data-ds-toc="" className="docs-toc" aria-label={linkedNotes.length?'Documentation contents':'Documentation sections'}>
 
    <TooltipProvider>
-     {onBack&&<Tooltip>
-       <TooltipTrigger asChild><button ref={backRef} type="button" className="docs-toc-section docs-toc-page docs-toc-back"
-         aria-label="Back" onClick={onBack}>
+     {hasBack&&<Tooltip>
+       <TooltipTrigger asChild><BackControl ref={backRef} {...(backLink??{type:'button',onClick:onBack})} className="docs-toc-section docs-toc-page docs-toc-back"
+         aria-label={backLabel}>
          <ArrowLeft className="docs-toc-page-icon" aria-hidden="true"/>
          <span className="docs-toc-label">Back</span>
-       </button></TooltipTrigger>
-       <TooltipContent container={container} side="right" className="docs-toc-tooltip">Back</TooltipContent>
+       </BackControl></TooltipTrigger>
+       <TooltipContent container={container} side="right" className="docs-toc-tooltip">{backLabel}</TooltipContent>
      </Tooltip>}
      {sections.map(({title,id})=>{
        return <Tooltip key={id}>

@@ -7,6 +7,7 @@ import {ProductHeader} from '../dist/product-header.js';
 import {buttonVariants} from '../dist/components/ui/button.js';
 import {badgeVariants} from '../dist/components/ui/badge.js';
 import {readFile} from 'node:fs/promises';
+import {DocumentationToc} from '../dist/documentation-toc.js';
 
 test('packaged primitives render without consumer aliases and preserve native attributes',()=>{
  const html=renderToStaticMarkup(createElement(Button,{disabled:true,'aria-label':'Save change'},'Save'));
@@ -23,4 +24,10 @@ test('exported variant classes have shipped CSS without a utility generation ste
   ...['default','sm','lg','icon'].map(size=>buttonVariants({size})),
   ...['default','secondary','destructive','outline'].map(variant=>badgeVariants({variant}))];
  for(const name of new Set(classes.flatMap(value=>value.split(/\s+/))))assert.ok(css.includes('.'+name),`Missing shipped style for ${name}`);
+});
+
+test('shared TOC prerenders real section anchors and an accessible back link',()=>{
+ const ref={current:null};
+ const html=renderToStaticMarkup(createElement(DocumentationToc,{sections:[{id:'setup',title:'Setup'}],root:ref,article:ref,backLink:{href:'../'},backLabel:'Back to guide'}));
+ assert.match(html,/data-ds-toc=""/);assert.match(html,/href="#setup"/);assert.match(html,/aria-label="Back to guide"/);assert.match(html,/href="\.\.\/"/);
 });
