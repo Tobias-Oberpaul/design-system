@@ -14,7 +14,7 @@ export function SaveButton() {
 }
 ```
 
-Websites built with this design system use React. They may prerender React components to HTML and hydrate them in the browser. Shared styles remain ordinary CSS. Website builds can run `product-design-assets <output-directory>` to copy styles into their deployment and load `website.css`; its relative imports require no utility generation. These files are generated deployment assets, not separately edited sources. The registry release is still pending; existing consumers pin a private Git revision until distribution access is resolved.
+Websites built with this design system use React. They may prerender React components to HTML and hydrate them in the browser. Shared styles remain ordinary CSS. Website builds can run `product-design-assets <output-directory>` to copy styles into their deployment and load `website.css`; its relative imports require no utility generation. These files are generated deployment assets, not separately edited sources. The registry release is still pending; consumers currently pin a revision of the public Git repository until the first registry release is available.
 
 ## Migration from the initial extraction
 
