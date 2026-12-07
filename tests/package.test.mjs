@@ -53,3 +53,17 @@ test('head initialization resolves saved and system themes before React, includi
   assert.equal(root.dataset.theme,expected);assert.equal(root.style.colorScheme,expected);assert.deepEqual([...classes],[expected]);
  }
 });
+import {MotionToggle} from '../dist/motion-toggle.js';
+test('every header includes one accessible motion control',()=>{
+ const html=renderToStaticMarkup(createElement(ProductHeader,{brand:'Example',navigation:createElement('a',{href:'./'},'Overview')}));
+ assert.equal((html.match(/data-ds-motion-toggle=/g)||[]).length,1);
+ assert.match(html,/aria-label="Reduced motion"/);
+ assert.match(renderToStaticMarkup(createElement(MotionToggle,{reducedMotion:true})),/aria-pressed="true"/);
+});
+test('motion reduction is initialized before React and cannot override the OS setting',()=>{
+ for(const [saved,system,expected]of [['reduce',false,true],['full',false,false],['full',true,true],[null,true,true],[null,false,false]]){
+ const root={dataset:{},style:{},classList:{remove(){},add(){}}};
+ runInNewContext(themeInitializationScript,{document:{documentElement:root},matchMedia:q=>({matches:q.includes('reduced-motion')&&system}),localStorage:{getItem:k=>k==='product-design-motion'?saved:null}});
+ assert.equal(root.dataset.reducedMotion,String(expected));
+ }
+});

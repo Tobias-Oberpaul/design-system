@@ -1,7 +1,7 @@
 # Shared product design system
 Keep all source, documentation and UI copy in English.
 
-Read [local navigation](design-system-documentation.md) before changes. Shared tokens and shadcn/ui primitives belong here; product behavior, data access, content and specialized example adapters stay in consumers. Keep descriptions independent of named consuming websites. Keep CSS independent of framework-specific styling tools. Do not copy shared sources into consumers; build assets from the pinned package. Keep meaningful motion in MDK, which is an optional peer used only by the documentation TOC.
+Read [local navigation](design-system-documentation.md) before changes. Shared tokens and shadcn/ui primitives belong here; product behavior, data access, content and specialized example adapters stay in consumers. Keep descriptions independent of named consuming websites. Keep CSS independent of framework-specific styling tools. Do not copy shared sources into consumers; build assets from the pinned package. Keep meaningful motion in MDK, which is an optional peer used by the documentation TOC and shared website content transitions.
 
 Implement shared primitive styles in ordinary CSS with semantic `ds-*` classes. The package must not require Tailwind, a utility scanner or class-merging helpers. Keep Radix state, keyboard and focus behavior intact, and document stylesheet imports and CSS override order.
 
@@ -16,3 +16,5 @@ Maintain sibling group documentation and directory navigation using the Product 
 Shared content typography, code panels, copy feedback, tables, hero copy, example chrome and grouped controls belong to website-content.css and the code-block component. Consumers may arrange content but must not fork these recipes. After integration changes, compare all affected routes and provider frames with test:website in both themes and viewport sizes, then exercise their interactive states.
 
 Every website header includes the shared ThemeToggle. Keep its icon, accessible state, persistence and system-preference behavior in the design system. Emit themeInitializationScript in each document head before styles to prevent a wrong-theme flash; do not copy this logic into consumers.
+
+Use the shared MotionToggle beside the theme control on every website. Page entries and content changes use useMdkReveal or the specialized MDK controllers. Respect system reduction and the saved preference; keep motion recipes in MDK. Do not add promotional repository links to the common shell.

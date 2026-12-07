@@ -15,4 +15,4 @@ export function storeTheme(theme){
  applyTheme(theme);
 }
 // Run in the document head before styles and hydration. Keep this browser-only.
-export const themeInitializationScript="(()=>{let t;try{t=localStorage.getItem('product-design-theme')}catch{}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';const r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.dataset.theme=t;r.style.colorScheme=t;})();";
+export const themeInitializationScript="(()=>{let t;try{t=localStorage.getItem('product-design-theme')}catch{}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';const r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.dataset.theme=t;r.style.colorScheme=t;let m;try{m=localStorage.getItem('product-design-motion')}catch{}r.dataset.reducedMotion=String(m==='reduce'||matchMedia('(prefers-reduced-motion: reduce)').matches);})();";

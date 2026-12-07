@@ -1,5 +1,6 @@
+import {MotionToggle} from './motion-toggle.jsx';
 import {ThemeToggle} from './theme-toggle.jsx';
-export function ProductHeader({ headerRef, brand, navigation, actions, navigationLabel = "Product pages", overlay = false, theme, onThemeChange, ...props }) {
+export function ProductHeader({ headerRef, brand, navigation, actions, navigationLabel = "Product pages", overlay = false, theme, onThemeChange, reducedMotion, onReducedMotionChange, ...props }) {
   return <header ref={headerRef} data-ds-header="" data-header-overlay={overlay || undefined} {...props}>
     <div className="shell-title">
       <div data-header-brand="">{brand}</div>
@@ -7,6 +8,6 @@ export function ProductHeader({ headerRef, brand, navigation, actions, navigatio
         {navigation}
       </nav>
     </div>
-    <div data-header-actions="" className="shell-switches"><ThemeToggle theme={theme} onThemeChange={onThemeChange}/>{actions}</div>
+    <div data-header-actions="" className="shell-switches"><ThemeToggle theme={theme} onThemeChange={onThemeChange}/><MotionToggle reducedMotion={reducedMotion} onReducedMotionChange={onReducedMotionChange}/>{actions}</div>
   </header>;
 }

@@ -24,7 +24,10 @@
     "./package.json": "./package.json",
     "./code-block": "./dist/code-block.js",
     "./theme": "./dist/theme.js",
-    "./theme-toggle": "./dist/theme-toggle.js"
+    "./theme-toggle": "./dist/theme-toggle.js",
+    "./motion": "./dist/motion.js",
+    "./motion-toggle": "./dist/motion-toggle.js",
+    "./site-motion": "./dist/site-motion.js"
   },
   "bin": {
     "product-design-assets": "./bin/assets.mjs"
@@ -41,13 +44,14 @@
     "test:header": "node tests/header-parity.mjs",
     "test:toc": "node tests/toc-parity.mjs",
     "test:website": "node tests/website-parity.mjs",
-    "test:theme": "node tests/theme-browser.mjs"
+    "test:theme": "node tests/theme-browser.mjs",
+    "test:motion": "node tests/motion-browser.mjs"
   },
   "sideEffects": [
     "**/*.css"
   ],
   "peerDependencies": {
-    "@tobiasoberpaul/mdk": ">=0.5.0 <1.0.0",
+    "@tobiasoberpaul/mdk": ">=0.6.0 <1.0.0",
     "react": "^18.0.0 || ^19.0.0",
     "react-dom": "^18.0.0 || ^19.0.0"
   },

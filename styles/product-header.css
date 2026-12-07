@@ -48,3 +48,10 @@
 [data-ds-header] .ds-theme-moon{display:none;}
 :root[data-theme=dark] [data-ds-header] .ds-theme-moon{display:block;}
 :root[data-theme=dark] [data-ds-header] .ds-theme-sun{display:none;}
+
+[data-ds-header] .ds-motion-toggle{flex:none;width:36px;height:36px;padding:0;border:0;border-radius:6px;box-shadow:none;}
+[data-ds-header] .ds-motion-toggle svg{width:16px;height:16px;stroke-width:2;}
+:root[data-reduced-motion=true]{--motion-duration:0ms!important;--motion-duration-morph:0ms!important;--motion-duration-slide:0ms!important;--motion-duration-scale:0ms!important;--motion-duration-backdrop:0ms!important;--motion-duration-content:0ms!important;--motion-duration-transfer:0ms!important;--motion-duration-content-entry-stagger:0ms!important;}
+:root[data-reduced-motion=true] [data-ds-reader]{scroll-behavior:auto;}
+
+[data-ds-reader]{--motion-content-distance:0px;}

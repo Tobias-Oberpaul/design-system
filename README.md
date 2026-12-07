@@ -1,7 +1,7 @@
 # Product Design System
 Shared CSS foundations and accessible React primitives, adapted from shadcn/ui without Tailwind.
 
-Install `@tobiasoberpaul/design-system` as a pinned npm dependency. React consumers import primitives from `@tobiasoberpaul/design-system/ui/button` (and equivalent subpaths), shared headers from `/product-header`, and the MDK-powered reader navigation from `/documentation-toc`. Only the latter needs the optional MDK peer. Load `/styles/components.css` once for primitive styles and tokens. Add `/styles/page-spacing.css` for shared layouts. Explicit `.light`/`.dark` classes or `data-theme` win over the system preference.
+Install `@tobiasoberpaul/design-system` as a pinned npm dependency. React consumers import primitives from `@tobiasoberpaul/design-system/ui/button` (and equivalent subpaths), shared headers from `/product-header`, and the MDK-powered reader navigation from `/documentation-toc`. The TOC and shared content transitions need the optional MDK peer. Load `/styles/components.css` once for primitive styles and tokens. Add `/styles/page-spacing.css` for shared layouts. Explicit `.light`/`.dark` classes or `data-theme` win over the system preference.
 
 No Tailwind installation, utility scanner, preset or CSS generation is required. The package uses semantic `ds-*` component classes and ordinary CSS. Applications may use any styling approach for their own content. Load application overrides after the shared stylesheet; `className` accepts ordinary classes and no longer merges conflicting utility names. Override semantic tokens or write scoped application selectors rather than relying on class-string order.
 
@@ -41,3 +41,5 @@ Website content uses `styles/website-content.css`: apply `ds-prose` to articles 
 The TOC requires the installed MDK `motion.css` stylesheet in addition to its own appearance rules. Import `@tobiasoberpaul/mdk/motion.css` before mounting transitions; asset-copy builds must resolve and copy that stylesheet from the installed peer and link it on every TOC page. Do not copy individual token values.
 
 Every ProductHeader includes a persistent color-theme toggle. Import themeInitializationScript from `@tobiasoberpaul/design-system/theme` and emit it in the document head before styles and hydration. A saved light/dark choice wins over the system preference; otherwise changes to that preference are followed. Use the header’s optional theme/onThemeChange props to synchronize application-owned previews.
+
+Every header also includes a persistent reduced-motion control. The system preference cannot be overridden with full motion. `useMdkReveal` from `/site-motion` provides MDK page-entry and content-change transitions; load the installed peer’s `motion.css`. MDK 0.6 or newer is required for these transitions. No independent CSS animation recipe is introduced.
