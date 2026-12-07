@@ -1,7 +1,7 @@
 # Shared product design system
 Keep all source, documentation and UI copy in English.
 
-Read [local navigation](design-system-documentation.md) before changes. Shared tokens and shadcn/ui primitives belong here; product behavior, data access, content and specialized example adapters stay in consumers. Keep descriptions independent of named consuming websites. Framework-neutral styles must work without React. Do not copy shared sources into consumers; build assets from the pinned package. Keep meaningful motion in MDK, which is an optional peer used only by the documentation TOC.
+Read [local navigation](design-system-documentation.md) before changes. Shared tokens and shadcn/ui primitives belong here; product behavior, data access, content and specialized example adapters stay in consumers. Keep descriptions independent of named consuming websites. Keep CSS independent of framework-specific styling tools. Do not copy shared sources into consumers; build assets from the pinned package. Keep meaningful motion in MDK, which is an optional peer used only by the documentation TOC.
 
 Implement shared primitive styles in ordinary CSS with semantic `ds-*` classes. The package must not require Tailwind, a utility scanner or class-merging helpers. Keep Radix state, keyboard and focus behavior intact, and document stylesheet imports and CSS override order.
 
