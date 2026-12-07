@@ -9,7 +9,7 @@ try{
  for(const width of [1440,390])for(const theme of ['light','dark']){
  const signatures=new Map();
  for(const [index,url]of urls.entries()){
- const page=await browser.newPage({viewport:{width,height:1000},colorScheme:theme,reducedMotion:'reduce'}),errors=[];
+ const page=await browser.newPage({viewport:{width,height:1000},colorScheme:theme,reducedMotion:process.env.REDUCED_MOTION==='reduce'?'reduce':'no-preference'}),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.__copiedText=text;}}}));
  assert.equal((await page.goto(url,{waitUntil:'networkidle'})).status(),200,url);
