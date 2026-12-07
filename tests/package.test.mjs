@@ -37,3 +37,19 @@ test('code panels preserve code and identify the same accessible copy action',()
  const html=renderToStaticMarkup(createElement(CodeBlock,null,createElement('code',{className:'language-sh'},'npm install example')));
  assert.match(html,/Terminal/);assert.match(html,/npm install example/);assert.match(html,/aria-label="Copy code"/);assert.match(html,/ds-code-toolbar/);
 });
+import {runInNewContext} from 'node:vm';
+import {themeInitializationScript} from '../dist/theme.js';
+import {ThemeToggle} from '../dist/theme-toggle.js';
+test('every shared header includes one accessible theme control',()=>{
+ const html=renderToStaticMarkup(createElement(ProductHeader,{brand:'Example',navigation:createElement('a',{href:'./'},'Overview')}));
+ assert.equal((html.match(/data-ds-theme-toggle=/g)||[]).length,1);
+ assert.match(html,/aria-label="Dark mode"/);
+ assert.match(renderToStaticMarkup(createElement(ThemeToggle,{theme:'dark'})),/aria-pressed="true"/);
+});
+test('head initialization resolves saved and system themes before React, including denied storage',()=>{
+ for(const [saved,dark,denied,expected]of [['light',true,false,'light'],[null,true,false,'dark'],['invalid',false,false,'light'],[null,true,true,'dark']]){
+  const classes=new Set(['dark']),root={dataset:{},style:{},classList:{remove:(...names)=>names.forEach(n=>classes.delete(n)),add:n=>classes.add(n)}};
+  runInNewContext(themeInitializationScript,{document:{documentElement:root},matchMedia:()=>({matches:dark}),localStorage:{getItem(){if(denied)throw Error('Storage denied');return saved;}}});
+  assert.equal(root.dataset.theme,expected);assert.equal(root.style.colorScheme,expected);assert.deepEqual([...classes],[expected]);
+ }
+});

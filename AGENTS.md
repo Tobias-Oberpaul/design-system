@@ -14,3 +14,5 @@ Documentation contents navigation uses DocumentationToc and its shared reader st
 Maintain sibling group documentation and directory navigation using the Product Assistant convention. Run `npm run --silent docs:finish` after file changes, and build and test after changing the package. Check consumers affected by shared changes. Preserve shadcn/ui attribution.
 
 Shared content typography, code panels, copy feedback, tables, hero copy, example chrome and grouped controls belong to website-content.css and the code-block component. Consumers may arrange content but must not fork these recipes. After integration changes, compare all affected routes and provider frames with test:website in both themes and viewport sizes, then exercise their interactive states.
+
+Every website header includes the shared ThemeToggle. Keep its icon, accessible state, persistence and system-preference behavior in the design system. Emit themeInitializationScript in each document head before styles to prevent a wrong-theme flash; do not copy this logic into consumers.

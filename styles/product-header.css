@@ -41,3 +41,10 @@
  [data-ds-header] [data-header-actions] {grid-column:2;overflow:auto;scrollbar-width:none;}
 }
 @media(max-width:767.98px) {[data-ds-header] {--ds-header-inset:16px;}}
+
+/* Every header exposes the same persistent color-theme control. */
+[data-ds-header] .ds-theme-toggle{flex:none;width:36px;height:36px;padding:0;border:0;border-radius:6px;box-shadow:none;}
+[data-ds-header] .ds-theme-toggle svg{width:16px;height:16px;stroke-width:2;}
+[data-ds-header] .ds-theme-moon{display:none;}
+:root[data-theme=dark] [data-ds-header] .ds-theme-moon{display:block;}
+:root[data-theme=dark] [data-ds-header] .ds-theme-sun{display:none;}
