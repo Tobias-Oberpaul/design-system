@@ -8,7 +8,7 @@ try{
  for(const width of [1440,390]){
  let reference;
  for(const url of urls){
-  const context=await browser.newContext({viewport:{width,height:1000},colorScheme:'dark',reducedMotion:'no-preference'}),page=await context.newPage(),errors=[];
+  const context=await browser.newContext({viewport:{width,height:1000},colorScheme:'light',reducedMotion:'no-preference'}),page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&/hydration|Minified React error/i.test(m.text()))errors.push(m.text());});
   await page.goto(url,{waitUntil:'networkidle'});await state(page,'dark');
   const button=page.getByRole('button',{name:'Dark mode',exact:true});assert.equal(await button.count(),1);
@@ -20,7 +20,7 @@ try{
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);assert.deepEqual(errors,[]);
   await context.close();
  }
- console.log('Shared switch, system default, storage, reload and keyboard verified: '+width+'px, '+urls.length+' pages.');
+ console.log('Shared switch, dark default, storage, reload and keyboard verified: '+width+'px, '+urls.length+' pages.');
  }
  // The head initializer must work even when the React application is blocked.
  for(const url of urls){
@@ -31,8 +31,9 @@ try{
   await context.close();
  }
  const context=await browser.newContext({colorScheme:'light'}),page=await context.newPage();
- await page.goto(urls[0],{waitUntil:'networkidle'});await state(page,'light');
+ await page.goto(urls[0],{waitUntil:'networkidle'});await state(page,'dark');
  await page.emulateMedia({colorScheme:'dark'});await state(page,'dark');
+ await page.emulateMedia({colorScheme:'light'});await state(page,'dark');
  assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),null);
  await page.getByRole('button',{name:'Dark mode',exact:true}).click();await state(page,'light');
  await page.emulateMedia({colorScheme:'light'});await page.emulateMedia({colorScheme:'dark'});await state(page,'light');
@@ -40,6 +41,6 @@ try{
  if(new URL(last).origin===new URL(urls[0]).origin){await page.goto(last,{waitUntil:'networkidle'});await state(page,'light');}
  await context.close();
  const denied=await browser.newContext({colorScheme:'light'});await denied.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Denied','SecurityError');}}));
- const restricted=await denied.newPage();await restricted.goto(urls[0],{waitUntil:'networkidle'});await state(restricted,'light');await restricted.getByRole('button',{name:'Dark mode',exact:true}).click();await state(restricted,'dark');await denied.close();
+ const restricted=await denied.newPage();await restricted.goto(urls[0],{waitUntil:'networkidle'});await state(restricted,'dark');await restricted.getByRole('button',{name:'Dark mode',exact:true}).click();await state(restricted,'light');await denied.close();
  console.log('Pre-hydration preference, OS changes, cross-page choice and denied storage verified.');
 }finally{await browser.close();}

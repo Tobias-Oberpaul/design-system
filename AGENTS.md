@@ -15,6 +15,6 @@ Maintain sibling group documentation and directory navigation using the Product 
 
 Shared content typography, code panels, copy feedback, tables, hero copy, example chrome and grouped controls belong to website-content.css and the code-block component. Consumers may arrange content but must not fork these recipes. After integration changes, compare all affected routes and provider frames with test:website in both themes and viewport sizes, then exercise their interactive states.
 
-Every website header includes the shared ThemeToggle. Keep its icon, accessible state, persistence and system-preference behavior in the design system. Emit themeInitializationScript in each document head before styles to prevent a wrong-theme flash; do not copy this logic into consumers.
+Every website header includes the shared ThemeToggle. Keep its icon, accessible state, persistence and dark-default behavior in the design system. Emit themeInitializationScript in each document head before styles to prevent a wrong-theme flash; do not copy this logic into consumers.
 
 Use the shared MotionToggle beside the theme control on every website. Page entries and content changes use useMdkReveal or the specialized MDK controllers. Respect system reduction and the saved preference; keep motion recipes in MDK. Do not add promotional repository links to the common shell.

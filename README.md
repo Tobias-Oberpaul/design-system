@@ -40,6 +40,6 @@ Website content uses `styles/website-content.css`: apply `ds-prose` to articles 
 
 The TOC requires the installed MDK `motion.css` stylesheet in addition to its own appearance rules. Import `@tobiasoberpaul/mdk/motion.css` before mounting transitions; asset-copy builds must resolve and copy that stylesheet from the installed peer and link it on every TOC page. Do not copy individual token values.
 
-Every ProductHeader includes a persistent color-theme toggle. Import themeInitializationScript from `@tobiasoberpaul/design-system/theme` and emit it in the document head before styles and hydration. A saved light/dark choice wins over the system preference; otherwise changes to that preference are followed. Use the header’s optional theme/onThemeChange props to synchronize application-owned previews.
+Every ProductHeader includes a persistent color-theme toggle. Import themeInitializationScript from `@tobiasoberpaul/design-system/theme` and emit it in the document head before styles and hydration. Websites default to dark regardless of the OS color scheme. A saved light/dark choice takes precedence. Use the header’s optional theme/onThemeChange props to synchronize application-owned previews.
 
 Every header also includes a persistent reduced-motion control. The system preference cannot be overridden with full motion. `useMdkReveal` from `/site-motion` provides MDK page-entry and content-change transitions; load the installed peer’s `motion.css`. MDK 0.6 or newer is required for these transitions. No independent CSS animation recipe is introduced.

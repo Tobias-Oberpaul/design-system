@@ -46,8 +46,8 @@ test('every shared header includes one accessible theme control',()=>{
  assert.match(html,/aria-label="Dark mode"/);
  assert.match(renderToStaticMarkup(createElement(ThemeToggle,{theme:'dark'})),/aria-pressed="true"/);
 });
-test('head initialization resolves saved and system themes before React, including denied storage',()=>{
- for(const [saved,dark,denied,expected]of [['light',true,false,'light'],[null,true,false,'dark'],['invalid',false,false,'light'],[null,true,true,'dark']]){
+test('head initialization resolves saved themes and the dark default before React, including denied storage',()=>{
+ for(const [saved,dark,denied,expected]of [['light',true,false,'light'],[null,true,false,'dark'],['invalid',false,false,'dark'],[null,false,false,'dark'],[null,false,true,'dark'],[null,true,true,'dark']]){
   const classes=new Set(['dark']),root={dataset:{},style:{},classList:{remove:(...names)=>names.forEach(n=>classes.delete(n)),add:n=>classes.add(n)}};
   runInNewContext(themeInitializationScript,{document:{documentElement:root},matchMedia:()=>({matches:dark}),localStorage:{getItem(){if(denied)throw Error('Storage denied');return saved;}}});
   assert.equal(root.dataset.theme,expected);assert.equal(root.style.colorScheme,expected);assert.deepEqual([...classes],[expected]);
