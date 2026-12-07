@@ -21,7 +21,8 @@
     "./product-header": "./dist/product-header.js",
     "./documentation-toc": "./dist/documentation-toc.js",
     "./styles/*": "./styles/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./code-block": "./dist/code-block.js"
   },
   "bin": {
     "product-design-assets": "./bin/assets.mjs"
@@ -36,7 +37,8 @@
     "docs:finish": "node scripts/finish.mjs",
     "test": "node --test tests/package.test.mjs",
     "test:header": "node tests/header-parity.mjs",
-    "test:toc": "node tests/toc-parity.mjs"
+    "test:toc": "node tests/toc-parity.mjs",
+    "test:website": "node tests/website-parity.mjs"
   },
   "sideEffects": [
     "**/*.css"

@@ -8,7 +8,7 @@
     border-color: hsl(var(--border));
   }
   :where(.ds-button, .ds-input, .ds-select-trigger, .ds-select-item, .ds-switch) {
-    font-family: inherit;
+    font-family: ui-sans-serif,system-ui,sans-serif;
     font-feature-settings: inherit;
   }
   :where(.ds-button, .ds-input, .ds-select-trigger, .ds-slider-thumb, .ds-switch, .ds-badge):focus-visible {

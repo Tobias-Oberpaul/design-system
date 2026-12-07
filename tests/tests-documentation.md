@@ -8,4 +8,5 @@ Isolated behavioral checks for packaging, installation and documentation tools.
 - Group [header-parity](header-parity-documentation.md) — Compare actual website header geometry, typography and border pixels across consumers.
 - Group [package](package-documentation.md) — Checks packaged React primitives and product-independent header semantics without consumer path aliases.
 - Group [toc-parity](toc-parity-documentation.md) — Compare the shared TOC and its navigation behavior across actual documentation pages.
+- Group [website-parity](website-parity-documentation.md) — Compare actual shared elements across supplied website routes.
 <!-- resource-bound:index:end -->

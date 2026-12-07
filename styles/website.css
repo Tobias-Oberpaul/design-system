@@ -2,6 +2,7 @@
 @import "./product-header.css";
 @import "./documentation-toc.css";
 @import "./page-spacing.css";
+@import "./website-content.css";
 :root { color-scheme: light dark; font:16px/1.65 ui-sans-serif,system-ui,sans-serif; background:hsl(var(--background)); color:hsl(var(--foreground)); }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -24,11 +25,5 @@ p { color: hsl(var(--muted-foreground)); }
 .source-link:hover, .footer a:hover { color: hsl(var(--foreground)); text-decoration: underline; }
 
 .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.4rem; }
-.button { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: .45rem .8rem; border: 1px solid hsl(var(--border)); border-radius: .4rem; background: hsl(var(--background)); color: hsl(var(--foreground)); font-size: .875rem; font-weight: 550; text-decoration: none; }
-button.button { cursor: pointer; }
-button.button:disabled { opacity: .55; cursor: default; }
-.button.primary { border-color: hsl(var(--primary)); background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
-.button.primary:hover { opacity: .88; }
-.button.quiet:hover:not(:disabled) { background: hsl(var(--secondary)); }
 
 @media(max-width:767.98px){.source-link{grid-column:2;grid-row:1}}

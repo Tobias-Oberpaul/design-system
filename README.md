@@ -35,3 +35,5 @@ This package owns semantic palettes, responsive spacing, shared primitives, prod
 ## Development and releases
 
 Run `npm ci`, `npm test`, `npm run build` and `npm run --silent docs:finish`. Publish with `npm publish --access public` after validation. Consumers update their pinned dependency and lockfile, then rebuild and check their surfaces. No runtime CDN or implicit latest version changes a deployed site. See SHADCN-LICENSE for attribution of the adapted primitives.
+
+Website content uses `styles/website-content.css`: apply `ds-prose` to articles and `ds-hero-copy` to hero copy. Use `CodeBlock` or `useCodeBlocks` from `/code-block` for shared code panels and copying. Load the content stylesheet after application layout rules. Compare all consumer routes with `npm run test:website -- <url> ...`, in addition to the focused header and TOC checks.

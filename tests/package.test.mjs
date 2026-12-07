@@ -31,3 +31,9 @@ test('shared TOC prerenders real section anchors and an accessible back link',()
  const html=renderToStaticMarkup(createElement(DocumentationToc,{sections:[{id:'setup',title:'Setup'}],root:ref,article:ref,backLink:{href:'../'},backLabel:'Back to guide'}));
  assert.match(html,/data-ds-toc=""/);assert.match(html,/href="#setup"/);assert.match(html,/aria-label="Back to guide"/);assert.match(html,/href="\.\.\/"/);
 });
+
+import {CodeBlock} from '../dist/code-block.js';
+test('code panels preserve code and identify the same accessible copy action',()=>{
+ const html=renderToStaticMarkup(createElement(CodeBlock,null,createElement('code',{className:'language-sh'},'npm install example')));
+ assert.match(html,/Terminal/);assert.match(html,/npm install example/);assert.match(html,/aria-label="Copy code"/);assert.match(html,/ds-code-toolbar/);
+});

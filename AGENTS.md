@@ -12,3 +12,5 @@ Shared header geometry, typography, border widths and colors belong exclusively 
 Documentation contents navigation uses DocumentationToc and its shared reader stylesheet. Consumers provide section IDs, titles, references and optional navigation callbacks; they must not implement a separate sidebar, marker animation, scroll tracker or mobile rail. Consult the relevant existing component before adding a new common UI implementation.
 
 Maintain sibling group documentation and directory navigation using the Product Assistant convention. Run `npm run --silent docs:finish` after file changes, and build and test after changing the package. Check consumers affected by shared changes. Preserve shadcn/ui attribution.
+
+Shared content typography, code panels, copy feedback, tables, hero copy, example chrome and grouped controls belong to website-content.css and the code-block component. Consumers may arrange content but must not fork these recipes. After integration changes, compare all affected routes and provider frames with test:website in both themes and viewport sizes, then exercise their interactive states.
