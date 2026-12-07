@@ -14,7 +14,7 @@ export function SaveButton() {
 }
 ```
 
-Static HTML sites run `product-design-assets <output-directory>` during their build and load the resulting `website.css`. It imports tokens and component CSS using relative paths, without React or a bundler. This is a generated deployment asset, not a separately edited source. The registry release is still pending; existing consumers pin a private Git revision until distribution access is resolved.
+Websites built with this design system use React. They may prerender React components to HTML and hydrate them in the browser. Shared styles remain ordinary CSS. Website builds can run `product-design-assets <output-directory>` to copy styles into their deployment and load `website.css`; its relative imports require no utility generation. These files are generated deployment assets, not separately edited sources. The registry release is still pending; existing consumers pin a private Git revision until distribution access is resolved.
 
 ## Migration from the initial extraction
 

@@ -5,4 +5,6 @@ Read [local navigation](design-system-documentation.md) before changes. Shared t
 
 Implement shared primitive styles in ordinary CSS with semantic `ds-*` classes. The package must not require Tailwind, a utility scanner or class-merging helpers. Keep Radix state, keyboard and focus behavior intact, and document stylesheet imports and CSS override order.
 
+Websites built with this design system use React component trees. Prerendering is supported, with React hydration for interactive pages. Adding React as an unused dependency does not satisfy this contract. CSS remains ordinary CSS; React does not introduce a Tailwind requirement.
+
 Maintain sibling group documentation and directory navigation using the Product Assistant convention. Run `npm run --silent docs:finish` after file changes, and build and test after changing the package. Check consumers affected by shared changes. Preserve shadcn/ui attribution.
