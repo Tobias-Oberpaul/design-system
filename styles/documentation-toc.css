@@ -11,7 +11,7 @@
 [data-ds-reader] > [data-ds-toc] {
  position:fixed;left:var(--page-gutter);top:50%;transform:translateY(-50%);z-index:20;
  display:grid;gap:2px;box-sizing:border-box;width:44px;max-width:288px;
- max-height:calc(100dvh - var(--shell-header-slot) - 64px);margin:0;padding:0;overflow:auto;
+ max-height:calc(100dvh - var(--shell-header-slot) - 64px);margin:0;padding:0;overflow:auto;border:0 solid hsl(var(--border));
  font:400 13px/20px ui-sans-serif,system-ui,sans-serif;letter-spacing:normal;
 }
 [data-ds-toc] .docs-toc-section {box-sizing:border-box;position:relative;display:grid;align-items:center;min-height:24px;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:hsl(var(--muted-foreground));font:inherit;letter-spacing:normal;text-decoration:none;}

@@ -36,8 +36,14 @@ try{
    await page.waitForFunction(hash=>document.querySelector('[data-ds-toc] a[aria-current="location"]')?.hash===hash,last);
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
    assert.equal(overflow,false);assert.deepEqual(errors,[]);
+   const back=page.locator('[data-ds-toc] .docs-toc-back');
+   if(await back.count()){
+    const target=new URL(await back.getAttribute('href'),page.url());
+    await back.click();await page.waitForURL(url=>url.pathname===target.pathname);
+    await page.waitForFunction(()=>!document.querySelector('[data-ds-toc] .docs-toc-back'));
+   }
    await page.close();
   }
-  console.log(`Shared TOC styles, tracking, anchors and responsive rail verified: ${width}px, ${theme}, ${urls.length} websites.`);
+  console.log(`Shared TOC styles, tracking, anchors and responsive rail verified: ${width}px, ${theme}, ${urls.length} pages.`);
  }
 }finally{await browser.close();}

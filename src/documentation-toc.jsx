@@ -49,7 +49,7 @@ export function DocumentationToc({sections,linkedNotes=[],root,article,header,co
    const toc=nav.current;
    const headerElement=header?.current;
    const compact=matchMedia('(max-width:1279.98px)');
-   const links=[...toc.querySelectorAll('a.docs-toc-section')];
+   const links=[...toc.querySelectorAll('a.docs-toc-section[href^="#"]')];
    const targets=links.map(link=>article.current.querySelector('#'+CSS.escape(link.hash.slice(1))));
    let markers=[];
    let frame=0;

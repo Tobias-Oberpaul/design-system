@@ -24,6 +24,8 @@ Version 0.2 removes the `/tailwind-preset` export and the `tailwind-merge` helpe
 
 Documentation navigation uses `DocumentationToc` from `/documentation-toc`. Load `/styles/documentation-toc.css` (included by `/styles/website.css`), provide an element with `data-ds-reader`, and pass stable `root`, `article` and `header` refs plus `sections: [{id, title}]`. Each ID belongs to a content section. The component owns active markers, tooltips, scroll tracking and responsive rail behavior. Use `backLink` for a real navigation link or `onBack` for an application-owned stack. The TOC requires the optional MDK peer; it must not be copied into a consumer-specific implementation.
 
+Run `npm run test:toc -- <documentation-url> <documentation-url>` after shared TOC changes to compare actual consumer rendering, section tracking, deep links and compact-rail behavior. This is an explicit UI check, not an additional per-task documentation process.
+
 Shared website headers use `ProductHeader` and its shipped stylesheet. Header height, typography, navigation geometry and line colors are one contract across consumers. Applications supply branding, labels and actions; they do not restyle those shared measurements. The optional `overlay` prop reserves the same geometry for a header above an application-owned scroller.
 
 Compare running websites after header changes with `npm run test:header -- <url> <url>`. The explicit browser check covers light/dark themes, responsive widths and actual border pixels. It is separate from the lightweight documentation finish command.
